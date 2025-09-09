@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Foodie - Tamil Nadu’s No.1 Sapadu Hotel</title>
+<style>
+  /* Your existing CSS here */
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #141414; color: white; min-height: 100vh; display:flex; flex-direction: column; }
+  header { background-color: #111; display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; position: sticky; top: 0; z-index:1000; box-shadow: 0 2px 10px rgba(0,0,0,0.8);}
+  .logo { font-size: 36px; font-weight: 900; color: #ff3b3b; letter-spacing: 3px; user-select:none; }
+  nav ul { list-style: none; display: flex; gap: 30px; margin:0; padding:0; }
+  nav ul li a { color: white; text-decoration: none; font-weight: 600; font-size: 16px; cursor:pointer; padding: 8px 12px; border-radius: 5px; transition: background-color 0.3s ease; }
+  nav ul li a:hover, nav ul li a.active { background-color: #ff3b3b; }
+  .signin-btn { background-color: #ff3b3b; padding: 8px 18px; border:none; border-radius: 24px; color:white; font-weight: 700; cursor:pointer; text-transform: uppercase; letter-spacing: 1px; user-select:none; transition: background-color 0.3s ease; }
+  .signin-btn:hover { background-color: #cc2a2a; }
+  main { flex-grow: 1; max-width: 1100px; margin: 30px auto 60px; padding: 0 15px; }
+  section { display:none; animation: fadeIn 0.5s ease forwards; }
+  section.active { display:block; }
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+  #homeSection { text-align:center; padding: 60px 20px 40px; background: linear-gradient(135deg, #1b0000, #480000); border-radius: 20px; box-shadow: 0 0 30px #ff3b3baa inset; }
+  #homeSection h1 { font-size: 56px; font-weight: 900; letter-spacing: 4px; margin-bottom: 15px; color: #ff3b3b; text-shadow: 0 0 10px #ff3b3baa; }
+  #homeSection p { font-size: 20px; margin-top: 10px; color: #ffc4c4; max-width: 700px; margin-left:auto; margin-right:auto; line-height: 1.5; }
+  #homeSection h3 { color: #ff3b3b; font-weight: 800; margin-top: 30px; }
+  #homeSection ul { list-style:none; padding-left:0; font-size: 18px; color:#ffc4c4; max-width: 600px; margin-left:auto; margin-right:auto; line-height: 1.6; text-align:left; }
+  #homeSection ul li { margin-bottom: 8px; }
+  #homeSection ul li::before { content: "• "; color: #ff3b3b; font-weight: bold; }
+  #homeSection p.cta { color: #ff3b3b; font-weight: 700; }
+  #aboutSection h1, #menuSection h1, #contactSection h1, #cartSection h1 { font-size: 36px; font-weight: 800; margin-bottom: 20px; color: #ff3b3b; }
+  #aboutSection p { font-size: 18px; line-height: 1.6; color: #ddd; max-width: 800px; margin: 12px auto; }
+  #menuSection ul.food-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 30px; padding-left: 0; list-style:none; }
+  .food-item { background-color: #222; border: 2px solid #ff3b3b; border-radius: 15px; padding:15px; box-shadow: 0 0 12px #ff3b3baa; display:flex; flex-direction: column; align-items: center; transition: transform 0.2s ease-in-out; }
+  .food-item:hover { transform: scale(1.05); box-shadow:0 0 20px #ff3b3bcc; }
+  .food-item img { width: 140px; height: 140px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; box-shadow: 0 0 15px #ff3b3b88; }
+  .food-name { font-size: 22px; font-weight: 700; margin-bottom: 7px; color: #fff; text-align:center; }
+  .food-desc { font-size:14px; color: #f2a9a9; font-style: italic; margin: 0 0 10px; text-align:center; min-height: 36px; }
+  .food-qty-price { display: flex; justify-content: space-around; width: 100%; color:#ff6363; font-weight: 600; font-size:16px; margin-bottom: 10px; }
+  .qty-control { display:flex; justify-content: center; align-items:center; gap:10px; margin-bottom: 10px; }
+  .qty-control button { font-size:16px; font-weight: bold; background-color:#ff3b3b; color:white; border:none; border-radius:6px; padding:4px 14px; cursor:pointer; user-select:none; transition: background-color 0.3s ease; }
+  .qty-control button:hover { background-color:#cc2a2a; }
+  .qty-display { background-color:#333; padding:5px 15px; border-radius:6px; font-weight:600; color:white; min-width: 36px; text-align:center; }
+  .add-cart-btn { background-color:#ff3b3b; border:none; border-radius: 25px; color:white; font-weight: 700; padding: 10px 40px; font-size: 16px; cursor:pointer; width:80%; margin: 0 auto; transition: background-color 0.3s ease; user-select:none; letter-spacing: 1px; display:block; }
+  .add-cart-btn:hover { background-color:#cc2a2a; }
+  #cartSection { max-width:700px; margin:auto; }
+  #cartItems { list-style:none; padding:0; margin:0 0 20px 0; }
+  #cartItems li { background-color:#222; border-radius:12px; padding:15px 20px; margin-bottom: 12px; display:flex; justify-content: space-between; align-items: center; font-weight:700; font-size:18px; box-shadow: 0 0 10px #ff3b3baa; }
+  #cartItems li span.price { color:#ff3b3b; }
+  #totalPrice { font-size: 22px; font-weight:900; margin-bottom: 25px; text-align: right; color:#ff6666; }
+  form.order-form { display:flex; flex-direction: column; gap: 15px; background-color:#222; padding:20px; border-radius: 15px; box-shadow: 0 0 15px #ff3b3b99 inset; max-width: 500px; margin: auto; }
+  form.order-form input, form.order-form textarea, form.order-form select { padding: 12px 15px; font-size:16px; outline:none; border:none; border-radius:8px; background-color:#333; color:white; resize:none; font-family: inherit; user-select:none; cursor:pointer; }
+  form.order-form input::placeholder, form.order-form textarea::placeholder { color:#aaa; }
+  form.order-form button { background-color:#ff3b3b; border:none; border-radius: 25px; color:white; font-weight:700; padding: 15px; font-size: 18px; cursor:pointer; letter-spacing: 1.2px; transition: background-color 0.3s ease; user-select:none; }
+  form.order-form button:hover { background-color:#cc2a2a; }
+  #contactSection p { max-width: 800px; margin: 8px auto; font-size: 18px; line-height: 1.5; color:#ffc4c4; }
+  #contactSection p strong { color:#ff4949; }
+  @media (max-width: 900px) { main { max-width: 95%; margin: 20px auto; } .food-item img { width: 120px; height:120px; } }
+  @media (max-width: 480px) {
+    header { flex-direction: column; gap: 15px; }
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .signin-btn { width: 100%; border-radius: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Foodie</div>
+  <nav>
+    <ul>
+      <li><a href="#" id="homeLink" class="active">Home</a></li>
+      <li><a href="#" id="aboutLink">About</a></li>
+      <li><a href="#" id="menuLink">Menu</a></li>
+      <li><a href="#" id="cartLink">Cart (<span id="cartCount">0</span>)</a></li>
+      <li><a href="#" id="contactLink">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="signin-btn">Sign In</button>
+</header>
+
+<main>
+  <section id="homeSection" class="active">
+    <h1>Foodie – Tamil Nadu’s No.1 Sapadu Hotel</h1>
+    <p>Welcome to Foodie, the ultimate destination for food lovers. We are proud to be recognized as Tamil Nadu’s No.1 Sapadu Hotel, where every plate tells a story of taste, tradition, and passion.</p>
+    <p>At Spice & Flavors, we believe food is not just about eating – it’s about experiencing joy, comfort, and memories. From authentic South Indian delicacies to flavor-packed biryanis and special Chettinad dishes, every bite is made with love, care, and fresh ingredients.</p>
+    <p>Our restaurant is designed for everyone – whether it’s a family dinner, a romantic evening, or a grand celebration, we bring you the perfect atmosphere with warm hospitality.</p>
+    <h3>Why Choose Us?</h3>
+    <ul>
+      <li>Bold Flavors, Authentic Taste</li>
+      <li>Fresh Ingredients, Expert Chefs</li>
+      <li>Premium Ambience & Top Service</li>
+      <li>Tamil Nadu’s Most Trusted Restaurant</li>
+    </ul>
+    <p>We don’t just serve food – we serve happiness on a plate. Step in, relax, and enjoy the real taste of Tamil Nadu with us.</p>
+    <p class="cta">📍 Visit us today and discover why we are called “The Pride of Tamil Nadu.”</p>
+  </section>
+
+  <section id="aboutSection">
+    <h1>About Foodie</h1>
+    <p>Welcome to Foodie, Tamil Nadu’s premier destination for authentic and delectable dining experiences. Situated in the heart of the state, our restaurant has earned a reputation as one of the finest places to savor traditional and contemporary South Indian cuisine. At Spice & Flavors, we believe that every meal should be more than just food—it should be an unforgettable experience that delights your senses and warms your heart.</p>
+    <p>Our journey began with a simple vision: to bring the rich culinary heritage of Tamil Nadu to every guest who walks through our doors. Over the years, we have grown to become a symbol of excellence in hospitality and gastronomy, known for our flavorful dishes, fresh ingredients, and commitment to quality. From the perfect sambar to aromatic biryanis, each dish is crafted with passion, care, and authenticity.</p>
+    <p>At Spice & Flavors, we pride ourselves on offering a diverse menu that caters to every palate. Whether you are craving classic Tamil delicacies like idiyappam, dosa, or chettinad chicken, or modern fusion dishes, our chefs deliver perfection with every plate. We source our ingredients locally whenever possible, ensuring that every bite bursts with freshness and flavor.</p>
+    <p>The ambiance of our restaurant is designed to complement your dining experience. Warm, welcoming, and elegant, our space invites guests to relax, celebrate, and enjoy their meals in comfort. Whether it is a casual lunch with family, a romantic dinner, or a special celebration, Spice & Flavors provides the perfect setting for every occasion.</p>
+    <p>Our team is the heart of Foodie, and their dedication, warmth, and professionalism make every visit memorable. From friendly servers who guide you through the menu to chefs who take pride in their craft, we ensure that your experience with us is seamless and delightful. Guest satisfaction is our top priority, and we go above and beyond to make every meal extraordinary.</p>
+    <p>Being located in Tamil Nadu, a land known for its rich culture and flavors, Foodie also celebrates local traditions in its culinary offerings. We continuously innovate while staying true to the authentic taste of Tamil cuisine, creating a perfect balance of heritage and modern dining trends.</p>
+    <p>Sustainability and responsibility are integral to our philosophy. We strive to use eco-friendly practices, minimize waste, and support local farmers and producers. At Foodie, we believe that good food is not only about taste but also about contributing positively to our community and environment.</p>
+    <p>In short, Foodie is more than just a place to eat—it is a destination where food, culture, and hospitality meet. We invite you to savor the flavors, enjoy the ambiance, and experience why we are recognized as one of Tamil Nadu’s finest dining destinations. Your satisfaction, delight, and return visits are our highest rewards, and we look forward to welcoming you to a truly remarkable culinary experience.</p>
+  </section>
+
+  <section id="menuSection">
+    <h1>Our Menu</h1>
+    <ul class="food-list" id="foodList"></ul>
+  </section>
+
+  <section id="cartSection">
+    <h1>Your Cart</h1>
+    <ul id="cartItems"></ul>
+    <div id="totalPrice">Total: ₹0</div>
+    <form class="order-form" id="orderForm">
+      <input type="text" id="customerName" placeholder="Your Name" required />
+      <input type="tel" id="customerPhone" placeholder="Mobile Number" pattern="[0-9]{10}" title="Enter 10 digit mobile number" required />
+      <textarea id="customerAddress" placeholder="Delivery Address" rows="3" required></textarea>
+      <select id="paymentType" required>
+        <option value="" disabled selected>Select Payment Type</option>
+        <option value="Cash">Cash</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="UPI">UPI</option>
+        <option value="Net Banking">Net Banking</option>
+      </select>
+      <button type="submit">Place Order</button>
+    </form>
+  </section>
+
+  <section id="contactSection">
+    <h1>Contact Foodie</h1>
+    <p>Welcome to Foodie, Tamil Nadu’s premier destination for authentic and delectable dining experiences. Situated in the heart of the state, our restaurant has earned a reputation as one of the finest places to savor traditional and contemporary South Indian cuisine. At Foodie, we believe that every meal should be more than just food—it should be an unforgettable experience that delights your senses and warms your heart.</p>
+    <p>Our journey began with a simple vision: to bring the rich culinary heritage of Tamil Nadu to every guest who walks through our doors. Over the years, we have grown to become a symbol of excellence in hospitality and gastronomy, known for our flavorful dishes, fresh ingredients, and commitment to quality. From the perfect sambar to aromatic biryanis, each dish is crafted with passion, care, and authenticity.</p>
+    <p>At Foodie, we pride ourselves on offering a diverse menu that caters to every palate. Whether you are craving classic Tamil delicacies like idiyappam, dosa, or chettinad chicken, or modern fusion dishes, our chefs deliver perfection with every plate. We source our ingredients locally whenever possible, ensuring that every bite bursts with freshness and flavor.</p>
+    <p>The ambiance of our restaurant is designed to complement your dining experience. Warm, welcoming, and elegant, our space invites guests to relax, celebrate, and enjoy their meals in comfort. Whether it is a casual lunch with family, a romantic dinner, or a special celebration, Foodie provides the perfect setting for every occasion.</p>
+    <p>Our team is the heart of Foodie, and their dedication, warmth, and professionalism make every visit memorable. From friendly servers who guide you through the menu to chefs who take pride in their craft, we ensure that your experience with us is seamless and delightful. Guest satisfaction is our top priority, and we go above and beyond to make every meal extraordinary.</p>
+    <p>Being located in Tamil Nadu, a land known for its rich culture and flavors, Foodie also celebrates local traditions in its culinary offerings. We continuously innovate while staying true to the authentic taste of Tamil cuisine, creating a perfect balance of heritage and modern dining trends.</p>
+    <p>Sustainability and responsibility are integral to our philosophy. We strive to use eco-friendly practices, minimize waste, and support local farmers and producers. At Foodie, we believe that good food is not only about taste but also about contributing positively to our community and environment.</p>
+    <p>In short, Foodie is more than just a place to eat—it is a destination where food, culture, and hospitality meet. We invite you to savor the flavors, enjoy the ambiance, and experience why we are recognized as one of Tamil Nadu’s finest dining destinations. Your satisfaction, delight, and return visits are our highest rewards, and we look forward to welcoming you to a truly remarkable culinary experience.</p>
+    <p><strong>Contact no:</strong> 7904389490</p>
+    <p><strong>Address:</strong> No.78/Tiruvannamalai to Thirukovilur main road, Manalurpet, Tirukoilur tk, Kallakurichi - 605754</p>
+  </section>
+</main>
+
+<script>
+  // Elements
+  const homeLink = document.getElementById('homeLink');
+  const aboutLink = document.getElementById('aboutLink');
+  const menuLink = document.getElementById('menuLink');
+  const cartLink = document.getElementById('cartLink');
+  const contactLink = document.getElementById('contactLink');
+
+  const homeSection = document.getElementById('homeSection');
+  const aboutSection = document.getElementById('aboutSection');
+  const menuSection = document.getElementById('menuSection');
+  const cartSection = document.getElementById('cartSection');
+  const contactSection = document.getElementById('contactSection');
+
+  const navLinks = [homeLink, aboutLink, menuLink, cartLink, contactLink];
+  const sections = [homeSection, aboutSection, menuSection, cartSection, contactSection];
+
+  // Show section function
+  function showSection(section) {
+    sections.forEach(sec => sec.classList.remove('active'));
+    section.classList.add('active');
+    navLinks.forEach(link => link.classList.remove('active'));
+    switch(section.id) {
+      case 'homeSection': homeLink.classList.add('active'); break;
+      case 'aboutSection': aboutLink.classList.add('active'); break;
+      case 'menuSection': menuLink.classList.add('active'); break;
+      case 'cartSection': cartLink.classList.add('active'); break;
+      case 'contactSection': contactLink.classList.add('active'); break;
+    }
+  }
+  homeLink.addEventListener('click', e => { e.preventDefault(); showSection(homeSection); });
+  aboutLink.addEventListener('click', e => { e.preventDefault(); showSection(aboutSection); });
+  menuLink.addEventListener('click', e => { e.preventDefault(); showSection(menuSection); });
+  cartLink.addEventListener('click', e => { e.preventDefault(); showSection(cartSection); renderCart(); });
+  contactLink.addEventListener('click', e => { e.preventDefault(); showSection(contactSection); });
+
+  // Menu items array with updated images
+  const menuItems = [
+    { name: "Biriyani", price: 800, quantity: "1 plate", taste: "Spicy and aromatic", description: "Flavorful basmati rice with tender meat and spices.", img:"https://images.pexels.com/photos/12737656/pexels-photo-12737656.jpeg" },
+    { name: "Noodles", price: 300, quantity: "1 plate", taste: "Savory with tangy sauces", description: "Stir-fried noodles with vegetables and sauces.", img:"https://images.pexels.com/photos/20518267/pexels-photo-20518267.jpeg" },
+    { name: "Fried Rice", price: 350, quantity: "1 plate", taste: "Rich and mildly spiced", description: "Fried rice with veggies and seasoning.", img:"https://images.pexels.com/photos/3926124/pexels-photo-3926124.jpeg" },
+    { name: "French Fries", price: 150, quantity: "100g", taste: "Crispy and salty", description: "Golden fried potato strips.", img:"https://images.pexels.com/photos/115740/pexels-photo-115740.jpeg" },
+    { name: "Barotta", price: 200, quantity: "2 pieces", taste: "Fluffy and layered", description: "Soft South Indian flatbread.", img:"https://images.pexels.com/photos/9609857/pexels-photo-9609857.jpeg" },
+    { name: "Dosa", price: 180, quantity: "1 piece", taste: "Crispy and tangy", description: "Fermented crepe made from rice batter.", img:"https://images.pexels.com/photos/5560763/pexels-photo-5560763.jpeg" },
+    { name: "Idly", price: 120, quantity: "2 pieces", taste: "Soft and mild", description: "Steamed rice cakes.", img:"https://images.pexels.com/photos/31199041/pexels-photo-31199041.jpeg" },
+    { name: "Meals", price: 250, quantity: "1 thali", taste: "Balanced traditional taste", description: "Traditional South Indian meals with sambar and curry.", img:"https://images.pexels.com/photos/33481128/pexels-photo-33481128.jpeg" },
+    { name: "Chappathi", price: 100, quantity: "2 pieces", taste: "Soft and wholesome", description: "Whole wheat flatbread.", img:"https://images.pexels.com/photos/33430554/pexels-photo-33430554.jpeg" },
+    { name: "Pasta", price: 350, quantity: "1 plate", taste: "Rich and cheesy", description: "Creamy pasta with cheese and herbs.", img:"https://images.pexels.com/photos/1460872/pexels-photo-1460872.jpeg" },
+  ];
+
+  const foodList = document.getElementById('foodList');
+  const cartCount = document.getElementById('cartCount');
+  const cartItems = document.getElementById('cartItems');
+  const totalPriceDisplay = document.getElementById('totalPrice');
+  let cart = [];
+
+  // Render menu items
+  menuItems.forEach((item, index) => {
+    const li = document.createElement('li');
+    li.className = 'food-item';
+    li.dataset.index = index;
+    let qty = 1;
+    li.innerHTML = `
+      <img src="${item.img}" alt="${item.name}" />
+      <p class="food-name">${item.name}</p>
+      <p class="food-desc">${item.description}</p>
+      <div class="food-qty-price">
+        <span>Quantity: ${item.quantity}</span>
+        <span>Taste: ${item.taste}</span>
+        <span>Price: ₹${item.price}</span>
+      </div>
+      <div class="qty-control">
+        <button class="qty-btn minus-btn">-</button>
+        <div class="qty-display" id="qtyDisplay${index}">${qty}</div>
+        <button class="qty-btn plus-btn">+</button>
+      </div>
+      <button class="add-cart-btn">Add To Cart</button>
+    `;
+    foodList.appendChild(li);
+  });
+
+  // Update cart count display
+  function updateCartCount() {
+    cartCount.textContent = cart.length;
+  }
+
+  // Render cart items
+  function renderCart() {
+    cartItems.innerHTML = '';
+    let total = 0;
+    cart.forEach((item, idx) => {
+      let itemTotal = item.price * item.selectedQty;
+      total += itemTotal;
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span><strong>${item.name}</strong> (${item.selectedQty} x ₹${item.price}) - ₹${itemTotal}</span>
+        <button class="removeBtn">Remove</button>
+      `;
+      const removeBtn = li.querySelector('.removeBtn');
+      removeBtn.style.background = '#cc2a2a';
+      removeBtn.style.border = 'none';
+      removeBtn.style.color = 'white';
+      removeBtn.style.borderRadius = '12px';
+      removeBtn.style.padding = '4px 8px';
+      removeBtn.style.cursor = 'pointer';
+      removeBtn.style.marginLeft = '10px';
+      removeBtn.addEventListener('click', () => {
+        cart.splice(idx,1);
+        updateCartCount();
+        renderCart();
+      });
+      cartItems.appendChild(li);
+    });
+    totalPriceDisplay.textContent = `Total: ₹${total}`;
+  }
+
+  // Event listener for menu item controls and add to cart
+  foodList.addEventListener('click', e => {
+    const li = e.target.closest('li.food-item');
+    if(!li) return;
+    const index = parseInt(li.dataset.index);
+    if(e.target.classList.contains('minus-btn')) {
+      const qtyDisplay = li.querySelector(`#qtyDisplay${index}`);
+      let currentQty = parseInt(qtyDisplay.textContent);
+      if(currentQty > 1) {
+        qtyDisplay.textContent = currentQty - 1;
+      }
+    } else if(e.target.classList.contains('plus-btn')) {
+      const qtyDisplay = li.querySelector(`#qtyDisplay${index}`);
+      let currentQty = parseInt(qtyDisplay.textContent);
+      qtyDisplay.textContent = currentQty + 1;
+    } else if(e.target.classList.contains('add-cart-btn')) {
+      const qtyDisplay = li.querySelector(`#qtyDisplay${index}`);
+      const selectedQty = parseInt(qtyDisplay.textContent);
+      const itemToAdd = { ...menuItems[index], selectedQty };
+      const exists = cart.find(item => item.name === itemToAdd.name);
+      if(exists) {
+        alert(`${itemToAdd.name} is already in your cart.`);
+      } else {
+        cart.push(itemToAdd);
+        updateCartCount();
+        alert(`${itemToAdd.name} (x${selectedQty}) added to cart!`);
+      }
+    }
+  });
+
+  // Order form submission
+  const orderForm = document.getElementById('orderForm');
+  orderForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if(cart.length === 0){
+      alert('Please add items to your cart before placing order.');
+      return;
+    }
+    const name = document.getElementById('customerName').value.trim();
+    const phone = document.getElementById('customerPhone').value.trim();
+    const address = document.getElementById('customerAddress').value.trim();
+    const paymentType = document.getElementById('paymentType').value;
+    if(!name || !phone || !address || !paymentType){
+      alert('Please fill in all the details including payment type.');
+      return;
+    }
+    alert(`Thank you ${name} for your order!\nPayment Method: ${paymentType}\nWe will contact you soon at ${phone}.`);
+    orderForm.reset();
+    cart = [];
+    updateCartCount();
+    renderCart();
+    showSection(homeSection);
+  });
+
+  showSection(homeSection);
+</script>
+
+</body>
+</html>
